@@ -1,0 +1,35 @@
+<Window x:Class="QLsinhvien.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Đăng nhập hệ thống" Width="940" Height="600" MinWidth="850" MinHeight="540"
+        WindowStartupLocation="CenterScreen" Background="#F3F6FA" FontFamily="Segoe UI" FontSize="14">
+    <Grid Margin="22">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.15*"/>
+            <ColumnDefinition Width="0.85*"/>
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="#173B59" CornerRadius="16,0,0,16" Padding="54">
+            <StackPanel VerticalAlignment="Center">
+                <Border Width="62" Height="62" CornerRadius="16" Background="#2E6B96" HorizontalAlignment="Left">
+                    <TextBlock Text="SV" Foreground="White" FontSize="25" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="QUẢN LÝ HỌC TẬP" Foreground="White" FontSize="30" FontWeight="Bold" Margin="0,25,0,5"/>
+                <TextBlock Text="SINH VIÊN" Foreground="#BBD5E7" FontSize="27" FontWeight="SemiBold" Margin="0,0,0,20"/>
+                <TextBlock Text="Hệ thống hỗ trợ quản lý sinh viên, học kỳ, môn học và đăng ký môn học một cách thuận tiện." Foreground="#D6E3ED" FontSize="15" TextWrapping="Wrap" LineHeight="25"/>
+            </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Background="White" CornerRadius="0,16,16,0" Padding="42">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Chào mừng trở lại!" FontSize="26" FontWeight="Bold" Foreground="#203247" Margin="0,0,0,7"/>
+                <TextBlock Text="Đăng nhập để tiếp tục sử dụng hệ thống." Foreground="#718096" Margin="0,0,0,27"/>
+                <TextBlock Text="Tên đăng nhập" FontWeight="SemiBold" Foreground="#34465A"/>
+                <TextBox x:Name="txtTaikhoan" Margin="0,7,0,17"/>
+                <TextBlock Text="Mật khẩu" FontWeight="SemiBold" Foreground="#34465A"/>
+                <PasswordBox x:Name="txtMatkhau" Margin="0,7,0,22"/>
+                <Button Content="ĐĂNG NHẬP" Height="44" Margin="0,0,0,9" Click="DangNhap_Click"/>
+                <Button Content="TẠO TÀI KHOẢN MỚI" Height="42" Background="#E8F0F6" Foreground="#245B83" Margin="0,0,0,9" Click="TaoTaiKhoan_Click"/>
+                <Button Content="THOÁT" Height="40" Background="#EEF1F5" Foreground="#405166" Margin="0" Click="Thoat_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,55 @@
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      x:Class="QLsinhvien.SinhVienPage" Title="Quản lý sinh viên" Background="#F3F6FA">
+    <Grid Margin="28">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <StackPanel Margin="0,0,0,20">
+            <TextBlock Text="Quản lý sinh viên" FontSize="27" FontWeight="Bold" Foreground="#203247"/>
+            <TextBlock Text="Quản lý và cập nhật thông tin trong hệ thống." Foreground="#718096" Margin="0,5,0,0"/>
+        </StackPanel>
+        <Border Grid.Row="1" Background="White" CornerRadius="12" Padding="22" Margin="0,0,0,20" BorderBrush="#E5EAF0" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Text="THÔNG TIN" FontSize="12" FontWeight="Bold" Foreground="#718096" Margin="0,0,0,13"/>
+                <UniformGrid Columns="2">
+                    <StackPanel Margin="0,0,18,4">
+                        <TextBlock Text="Mã sinh viên" FontWeight="SemiBold" Foreground="#405166"/>
+                        <TextBox x:Name="inpMasv"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,18,4">
+                        <TextBlock Text="Họ và tên" FontWeight="SemiBold" Foreground="#405166"/>
+                        <TextBox x:Name="inpHoten"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,18,4">
+                        <TextBlock Text="Giới tính" FontWeight="SemiBold" Foreground="#405166"/>
+                        <ComboBox x:Name="inpGioitinh" Margin="0,5,0,12"><ComboBoxItem Content="Nam"/><ComboBoxItem Content="Nữ"/><ComboBoxItem Content="Khác"/></ComboBox>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,18,4">
+                        <TextBlock Text="Ngày sinh" FontWeight="SemiBold" Foreground="#405166"/>
+                        <DatePicker x:Name="inpNgaysinh"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,18,4">
+                        <TextBlock Text="Lớp" FontWeight="SemiBold" Foreground="#405166"/>
+                        <TextBox x:Name="inpLop"/>
+                    </StackPanel>
+                </UniformGrid>
+                <WrapPanel Margin="0,5,0,0">
+                    <Button Content="Thêm" Click="Them_Click"/>
+                    <Button Content="Sửa" Click="Sua_Click"/>
+                    <Button Content="Xóa" Click="Xoa_Click" Background="#B94444"/>
+                    <Button Content="Làm mới" Click="LamMoi_Click" Background="#E8EDF2" Foreground="#405166"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+        <Border Grid.Row="2" Background="White" CornerRadius="12" Padding="12" BorderBrush="#E5EAF0" BorderThickness="1">
+            <DataGrid x:Name="DanhSach" SelectionChanged="ChonDong">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Mã sinh viên" Binding="{Binding [Masv]}" Width="*"/>
+                    <DataGridTextColumn Header="Họ và tên" Binding="{Binding [Hoten]}" Width="*"/>
+                    <DataGridTextColumn Header="Giới tính" Binding="{Binding [Gioitinh]}" Width="*"/>
+                    <DataGridTextColumn Header="Ngày sinh" Binding="{Binding [Ngaysinh], StringFormat=dd/MM/yyyy}" Width="*"/>
+                    <DataGridTextColumn Header="Lớp" Binding="{Binding [Lop]}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Page>

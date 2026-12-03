@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop"><PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net472</TargetFramework><UseWPF>true</UseWPF><RootNamespace>QLsinhvien</RootNamespace></PropertyGroup><ItemGroup><Reference Include="System.Data"/><Reference Include="System.Configuration"/></ItemGroup></Project>
